@@ -43,3 +43,7 @@ flowchart LR
 <!-- module-panorama:end -->
 
 The [AWS overview](https://github.com/ZhongTyler/AgentWorkSpace) presents the full module network. This module retains original third-party notices and the reviewed 1.30.0 source record. Independent module versioning starts at 2.0.0.
+
+## Tiny HTML demos
+
+Use `node scripts/demo-project.mjs init --project <new-project> --name <name>` to preview and add `--apply` to create a new single-file project. Run `node scripts/demo-project.mjs check --project <project>` for the scoped checks. See [workflow and limits](docs/tiny-demo.md). For a maintained multi-file build, optionally use the independent GameProject HTML template.

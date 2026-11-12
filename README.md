@@ -56,3 +56,7 @@ flowchart LR
 工具见[scripts](scripts/README.md)，项目状态字段与局限见[项目工具](docs/project-tools.md)。[资源支持](experience-kits/README.md)与[GameAnalysisDecision](adapters/game-analysis-decision/README.md)在实际具备对应能力时按需用；工具转换不意味着外部分析已运行。不能自动入库、外发或扩大项目范围。
 
 本包不包含引擎工程模板、真实Demo或整套资产库；具体工程起点在真实项目中建立并运行验证。框架合同PASS不能替代游戏品质、用户认可、真实接收或跨项目成本收益。
+
+## Tiny HTML demos
+
+Use `node scripts/demo-project.mjs init --project <new-project> --name <name>` to preview and add `--apply` to create a new single-file project. Run `node scripts/demo-project.mjs check --project <project>` for the scoped checks. See [workflow and limits](docs/tiny-demo.md). For a maintained multi-file build, optionally use the independent GameProject HTML template.
