@@ -1,15 +1,15 @@
 # 小型单文件 Demo 操作与维护
 
-版本 1.0.0。适用于本工作区 FromDemoToSpec/Demo 中未来新建的小型项目。一个自包含 game.html，加一份合并记录及归档索引。完整体验与实际验证沿 F2S 质量底线，所需记录在 README 中合并。既有历史游戏保持原授权和冻结状态。
+版本 1.0.0。适用于接收方指定的包外小型项目。一个自包含 game.html，加一份合并记录及归档索引。完整体验与实际验证沿 F2S 质量底线，所需记录在 README 中合并。既有历史游戏保持原授权和冻结状态。
 
 ## 新建与检查
 
 从 FromDemoToSpec 根目录运行，使用 Node.js 20.19 或后续受支持版本。
 
 ```powershell
-node scripts/demo-project.mjs init --project Demo/MyTinyGame --name MyTinyGame
-node scripts/demo-project.mjs init --project Demo/MyTinyGame --name MyTinyGame --apply
-node scripts/demo-project.mjs check --project Demo/MyTinyGame
+node scripts/demo-project.mjs init --project <new-project> --name MyTinyGame
+node scripts/demo-project.mjs init --project <new-project> --name MyTinyGame --apply
+node scripts/demo-project.mjs check --project <new-project>
 ```
 
 先预览，apply 写入全新目录，拒绝覆盖已有或历史项目。默认生成三个文件，初始 HTML 为启动壳。安装依赖和构建均按当前单文件工程需要决定。直接在 HTML 内维护脚本、样式和资源，从最终文件运行。

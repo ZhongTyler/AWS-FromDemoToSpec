@@ -10,6 +10,9 @@ const requireValue = (condition, message) => { if (!condition) throw new Error(m
 
 export function initDemo(project, name, apply = false) {
   const root = path.resolve(project);
+  const relative = path.relative(source, root);
+  const outsideModule = relative === '..' || relative.startsWith('..' + path.sep) || path.isAbsolute(relative);
+  requireValue(outsideModule, 'Choose a project directory outside the module');
   requireValue(typeof name === 'string' && name.trim(), 'Project name required');
   let parent = root;
   while (!fs.existsSync(parent)) parent = path.dirname(parent);

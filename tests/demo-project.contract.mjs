@@ -12,6 +12,13 @@ function fixture(t) {
   t.after(() => {assert.equal(path.dirname(parent), base); fs.rmSync(parent, {recursive: true, force: true});});
   return path.join(parent, 'project');
 }
+
+test('project creation refuses a directory inside the published module', () => {
+  const module = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const target = path.join(module, 'forbidden-project');
+  assert.throws(() => initDemo(target, 'Forbidden', true), /outside the module/);
+  assert.equal(fs.existsSync(target), false);
+});
 test('preview is read-only, apply creates three files and check preserves bytes', t => {
   const root = fixture(t);
   assert.equal(initDemo(root, 'Fixture').files.length, 3);
