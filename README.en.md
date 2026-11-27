@@ -1,8 +1,8 @@
 # FromDemoToSpec
 
-<!-- release:2.2.0 -->
-Adds read-only check-expansion for scope, current build, independent basis and declared blockers. Workflow guidance covers a complete first slice, transitions and minimal presentation design; structural checks still require meaningful evidence review.
-[Release and recovery](docs/releases/2.2.0.md)
+<!-- release:2.2.1 -->
+Fixes presentation asset hashing in background PowerShell with streaming .NET SHA-256. License, path, tamper refusal and offline verification contracts remain; the 2.2.0 expansion checks are unchanged.
+[Release and recovery](docs/releases/2.2.1.md)
 
 [简体中文](README.md)
 

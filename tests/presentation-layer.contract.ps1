@@ -39,7 +39,8 @@ try {
     New-Item -ItemType Directory -Path (Join-Path $project 'presentation\previews') -Force | Out-Null
     [IO.File]::WriteAllBytes((Join-Path $project 'presentation\previews\first-screen.png'), [byte[]](137,80,78,71,13,10,26,10,0,0,0,0))
     [IO.File]::WriteAllBytes((Join-Path $project 'presentation\previews\core-feedback.png'), [byte[]](137,80,78,71,13,10,26,10,0,0,0,0))
-    $hash = (Get-FileHash -LiteralPath $assetFile -Algorithm SHA256).Hash.ToLowerInvariant()
+    # Independent known SHA256 of the fixed 12-byte fixture above.
+    $hash = '1b56b50ac4e976f488f128cabdcdffb2fc9331d6974bb9968131a415d14ade24'
     $asset = [ordered]@{
         schema_version = 1; asset_id = 'fixture:ui:button'; category = 'ui-button'
         source = [ordered]@{ provider = 'fixture'; url = 'https://example.invalid/fixture' }

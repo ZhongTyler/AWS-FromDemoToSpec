@@ -1,8 +1,8 @@
 # FromDemoToSpec · Agent 游戏原型工作流 v2
 
-<!-- release:2.2.0 -->
-新增只读 check-expansion：核对扩展范围、当前构建、独立依据及阻断问题。流程同步完整首切片、前后段承接与最小表现设计；结构通过后仍须核对真实证据与体验。
-[Release and recovery](docs/releases/2.2.0.md)
+<!-- release:2.2.1 -->
+修复后台 PowerShell 中的资源哈希读取：使用 .NET 流式 SHA-256，保持许可、路径、篡改拒绝与离线验证合同。2.2.0 的扩展检查能力保持。
+[Release and recovery](docs/releases/2.2.1.md)
 
 
 [English](README.en.md)
