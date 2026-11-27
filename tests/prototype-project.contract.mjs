@@ -66,6 +66,10 @@ test('CLI init plans without writing, creates documents and refuses overwrite', 
     assert.equal(apply.status, 0, apply.stderr);
     assert.equal(fs.readdirSync(project).length, 5);
     const before = hash(path.join(project, 'design-baseline.md'));
+    const baseline = fs.readFileSync(path.join(project, 'design-baseline.md'), 'utf8');
+    assert.match(baseline, /最短可玩路径/);
+    assert.match(baseline, /跨段承接/);
+    assert.match(baseline, /从承诺正查玩家路线，从下一段反查前提/);
     assert.equal(call('check-state', '--project', project).status, 0);
     const again = call('init', '--project', project, '--name', 'Fixture', '--path', 'single-file', '--apply');
     assert.equal(again.status, 2);
@@ -77,6 +81,38 @@ scenario('V1 declaration passes without requiring user recognition or preview ap
   assert.equal(result.structure_passed, true);
   assert.equal(result.user_recognition_verified, false);
   assert.equal(result.actual_play_quality_verified, false);
+});
+scenario('expansion CLI checks only the requested scope against its build, evidence and blockers', f => {
+  const scope = 'next room';
+  const index = path.join(f.root, 'project-state.json');
+  function run(...args) {
+    fs.writeFileSync(index, JSON.stringify(f.state));
+    return spawnSync(process.execPath, [script, 'check-expansion', '--project', f.root, ...args], { encoding: 'utf8' });
+  }
+  f.state.stage = 'internal';
+  assert.equal(run().status, 2);
+  assert.equal(run('--scope', scope).status, 2);
+  const review = f.evidence('review', 'decision-review', { scenario: scope });
+  const next = f.state.next_expansion = { scope, review_id: review, basis_ids: ['runtime'], blocking_issue_ids: [] };
+  assert.equal(JSON.parse(run('--scope', scope).stdout).checked_expansion_scope, scope);
+  assert.equal(run('--scope', 'another room').status, 2);
+  next.basis_ids = [review];
+  assert.match(run('--scope', scope).stderr, /own basis/);
+  next.basis_ids = ['runtime'];
+  next.blocking_issue_ids = ['missing-prerequisite'];
+  assert.match(run('--scope', scope).stderr, /unresolved/);
+  const issue = { id: 'missing-prerequisite', type: 'unknown', status: 'deferred' };
+  f.state.issues.push(issue);
+  assert.equal(run('--scope', scope).status, 2);
+  Object.assign(issue, { status: 'closed', resolution: 'verified fixture', evidence_ids: ['runtime'] });
+  assert.equal(run('--scope', scope).status, 0);
+  f.state.issues.push({ id: 'unrelated', type: 'unknown', status: 'open' });
+  assert.equal(run('--scope', scope).status, 0);
+  f.state.issues.push({ id: issue.id, type: 'unknown', status: 'open' });
+  assert.match(run('--scope', scope).stderr, /unresolved/);
+  f.state.issues.pop();
+  f.state.build.id = 'new-build';
+  assert.match(run('--scope', scope).stderr, /does not cover/);
 });
 scenario('unrun build cannot be V1', f => {
   f.state.build.implementation_started = false;

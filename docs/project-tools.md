@@ -7,8 +7,8 @@
 从 FromDemoToSpec 源目录运行：
 
 ```powershell
-node scripts/prototype-project.mjs init --project E:/AstraGameLab/MyGame --name MyGame --path single-file
-node scripts/prototype-project.mjs init --project E:/AstraGameLab/MyGame --name MyGame --path single-file --apply
+node scripts/prototype-project.mjs init --project <project-path> --name MyGame --path single-file
+node scripts/prototype-project.mjs init --project <project-path> --name MyGame --path single-file --apply
 ```
 
 `--path` 可选 single-file 或 maintained-project。默认只打印计划；`--apply` 创建 project-entry.md、design-baseline.md、decisions-and-issues.md、verification-and-delivery.md 与 project-state.json。先完整检查已有目标文件，拒绝覆盖；不创建游戏代码，不执行构建，不能把文档初始化称为引擎模板可用。用户指定已有项目时先检查其入口，能复用则不强制再初始化四份文档。
@@ -17,8 +17,13 @@ node scripts/prototype-project.mjs init --project E:/AstraGameLab/MyGame --name 
 
 ## 状态与证据检查
 
+准备基于一个已验证切片扩展时，在同一状态索引填写 `next_expansion`，再运行 `node scripts/prototype-project.mjs check-expansion --project <目录> --scope <拟扩展范围>`。已有项目可在首次扩展时补这一项。日常状态检查和局部试验沿原命令。
+
+例如 `{"scope":"配重廊首次接敌","review_id":"E-review","basis_ids":["E-play"],"blocking_issue_ids":[]}`。review_id 指向现有底稿或验证记录中的 evidence 项，method 为 decision-review，scenario 与范围一致。正文解释承诺覆盖、下段前提、反例和取证如何改变决定。basis_ids 引用独立于本次判断的实际依据。blocking_issue_ids 列出会阻断这段的已知问题；仍有未关闭项时仅能开展不依赖它的工作。命令只读，检查当前构建、证据身份及适用范围；退出 0 只表示申报的依据结构有效，仍须实际阅读并核对遗漏及语义。
+
+
 ```powershell
-node scripts/prototype-project.mjs check-state --project E:/AstraGameLab/MyGame
+node scripts/prototype-project.mjs check-state --project <project-path>
 ```
 
 默认只读 project-state.json；可用 `--state <项目内相对路径>` 指定另一份。退出0表示声明与可访问文件通过检查；退出2表示合同／IO／输入失败，错误写 stderr。不会自动升级状态、填写认可、关闭问题或接受交付。

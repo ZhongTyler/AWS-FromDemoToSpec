@@ -1,5 +1,9 @@
 # FromDemoToSpec · Agent 游戏原型工作流 v2
 
+<!-- release:2.2.0 -->
+新增只读 check-expansion：核对扩展范围、当前构建、独立依据及阻断问题。流程同步完整首切片、前后段承接与最小表现设计；结构通过后仍须核对真实证据与体验。
+[Release and recovery](docs/releases/2.2.0.md)
+
 
 [English](README.en.md)
 

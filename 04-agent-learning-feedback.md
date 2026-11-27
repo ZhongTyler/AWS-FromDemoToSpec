@@ -22,6 +22,8 @@
 若没有可迁移增量，在当前项目验证／交付记录中写一行`no_increment`即可，证明已检查而不新增空文档。里程碑复盘不扩张权限，不修改用户目标、正式决定、质量标准，不自动导入Brainstorm／Knowledge，也不创建定时任务。
 
 ## 支持介入与学习归属核对
+
+在已有里程碑复盘抽查触发质量。选真实决策点，保留当时能看到的材料，遮去处理结论、来源工具和后续结果；先按缺口冻结可接受动作，再由未获答案的 Agent 选下一步。分别核对应补证却跳过、可直接验证却多调用、选对但未执行或结果未消费三种情况。回查构建、正常输入、实际读过的资料或分析结果及其对决定的影响。没有实际执行记录就保留未知。复盘只修发现的误判条件。
 里程碑复盘同时检查：关键假设是否只凭单一经验，Knowledge/GameAnalysisDecision是否在需要时实际消费，反例是否触发解释修订，是否引入无价值调用。按[共同信号](https://github.com/ZhongTyler/AgentWorkSpace/blob/main/meta/workspace/collaboration/support-and-learning.md)分流；FromDemoToSpec流程改进归本仓，GameAnalysisDecision方法缺陷才转其learning，项目缺陷仍归项目。保留原no_increment与权限边界，不另建第二次复盘。
 ## 工具与字段兼容
 

@@ -53,7 +53,7 @@ export function initProject(project, name, lifecycle, apply = false) {
   }
   return { mode: apply ? 'apply' : 'plan', project: target, files: outputs.map(o => o.file), implementation_created: false };
 }
-export function checkState(project, state) {
+export function checkState(project, state, expansionScope) {
   const root = path.resolve(project);
   assert(state?.schema_version === 2, 'Unsupported project state');
   assert(nonempty(state.project_name) && PATHS.includes(state.lifecycle) && STAGES.includes(state.stage), 'Invalid project identity or stage');
@@ -83,6 +83,24 @@ export function checkState(project, state) {
     if (e.build_id !== state.build.id) localFile(root, e.reuse.impact_ref);
     return e;
   };
+  if (expansionScope !== undefined) {
+    const next = state.next_expansion;
+    assert(nonempty(expansionScope) && next?.scope === expansionScope, 'Expansion scope must match the reviewed scope');
+    assert(state.build.implementation_started && nonempty(state.build.id), 'Expansion requires a current build');
+    evidenceFile(root, state.build.artifact);
+    const review = usable(next.review_id);
+    assert(review.method === 'decision-review' && review.scenario === expansionScope, 'Expansion review must address this scope');
+    assert(Array.isArray(next.basis_ids) && next.basis_ids.length > 0, 'Expansion needs supporting evidence');
+    for (const id of next.basis_ids) {
+      assert(id !== next.review_id, 'Expansion review cannot be its own basis');
+      usable(id);
+    }
+    assert(Array.isArray(next.blocking_issue_ids), 'Declare the issues blocking this expansion');
+    for (const id of next.blocking_issue_ids) {
+      const matches = state.issues.filter(issue => issue.id === id);
+      assert(matches.length === 1 && matches[0].status === 'closed', 'Expansion dependency unresolved: ' + id);
+    }
+  }
   for (const issue of state.issues) {
     assert(nonempty(issue.id) && ['bug', 'experience', 'preference', 'request', 'debt', 'unknown'].includes(issue.type), 'Issue identity/type invalid');
     assert(['open', 'closed', 'deferred'].includes(issue.status), 'Issue status invalid');
@@ -144,7 +162,7 @@ function args(argv) {
   for (let i = 0; i < argv.length; i++) {
     assert(argv[i].startsWith('--'), 'Expected named argument');
     const key = argv[i].slice(2);
-    assert(['project', 'name', 'path', 'apply', 'state'].includes(key) && !(key in result), 'Unknown or duplicate argument');
+    assert(['project', 'name', 'path', 'apply', 'state', 'scope'].includes(key) && !(key in result), 'Unknown or duplicate argument');
     if (key === 'apply') result[key] = true;
     else { assert(argv[i + 1] && !argv[i + 1].startsWith('--'), 'Missing argument value'); result[key] = argv[++i]; }
   }
@@ -155,12 +173,14 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const command = process.argv[2], a = args(process.argv.slice(3));
     assert(a.project, '--project required');
     let result;
+    assert(command === 'check-expansion' ? nonempty(a.scope) : a.scope === undefined, '--scope is required only for check-expansion');
     if (command === 'init') result = initProject(a.project, a.name, a.path, a.apply);
-    else if (command === 'check-state') {
+    else if (command === 'check-state' || command === 'check-expansion') {
       assert(!a.apply, 'check-state is read-only');
       const source = localFile(path.resolve(a.project), a.state || 'project-state.json');
-      result = checkState(a.project, JSON.parse(fs.readFileSync(source, 'utf8')));
-    } else throw new Error('Use init or check-state');
+      result = checkState(a.project, JSON.parse(fs.readFileSync(source, 'utf8')), a.scope);
+      if (command === 'check-expansion') result.checked_expansion_scope = a.scope;
+    } else throw new Error('Use init, check-state or check-expansion');
     process.stdout.write(JSON.stringify(result, null, 2) + '\n');
   } catch (error) { process.stderr.write(error.message + '\n'); process.exitCode = 2; }
 }

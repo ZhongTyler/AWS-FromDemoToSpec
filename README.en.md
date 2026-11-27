@@ -1,5 +1,9 @@
 # FromDemoToSpec
 
+<!-- release:2.2.0 -->
+Adds read-only check-expansion for scope, current build, independent basis and declared blockers. Workflow guidance covers a complete first slice, transitions and minimal presentation design; structural checks still require meaningful evidence review.
+[Release and recovery](docs/releases/2.2.0.md)
+
 [简体中文](README.md)
 
 Develop playable prototypes and evidence-based production handoffs.
