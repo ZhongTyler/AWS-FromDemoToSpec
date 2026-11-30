@@ -1,8 +1,8 @@
 # FromDemoToSpec
 
-<!-- release:2.2.1 -->
-Fixes presentation asset hashing in background PowerShell with streaming .NET SHA-256. License, path, tamper refusal and offline verification contracts remain; the 2.2.0 expansion checks are unchanged.
-[Release and recovery](docs/releases/2.2.1.md)
+<!-- release:2.3.0 -->
+Six recipes and nine-domain routing support complete slices, representative runs, incremental Specs and selective adoption in ongoing projects.
+[Release and recovery](docs/releases/2.3.0.md)
 
 [简体中文](README.md)
 

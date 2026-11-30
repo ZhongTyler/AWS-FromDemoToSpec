@@ -6,6 +6,7 @@
 - 生命周期：single-file / maintained-project（选择一项并说明依据）
 - 当前阶段与实际构建：内部构建 / V1 / 90+ / 原型已交付 / 正式开发 / 已停止；填写版本／提交及证据引用
 - 当前 owner 与写范围：
+- 已有项目采用：原流程／模板及工具版本、本地定制、实际吸收项／暂缓及恢复点；新项目可不适用
 - 原始输入与用户有效决定：
 - 设计底稿：[design-baseline.md](design-baseline.md)
 - 问题与决定：[decisions-and-issues.md](decisions-and-issues.md)

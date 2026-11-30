@@ -1,8 +1,8 @@
 # FromDemoToSpec · Agent 游戏原型工作流 v2
 
-<!-- release:2.2.1 -->
-修复后台 PowerShell 中的资源哈希读取：使用 .NET 流式 SHA-256，保持许可、路径、篡改拒绝与离线验证合同。2.2.0 的扩展检查能力保持。
-[Release and recovery](docs/releases/2.2.1.md)
+<!-- release:2.3.0 -->
+六套制作配方与九域路由接入完整切片、代表性全程、Spec增量和已有项目选择性采用。新方法按有限试用验证，用户核心玩法认可仍由用户提供。
+[Release and recovery](docs/releases/2.3.0.md)
 
 
 [English](README.en.md)

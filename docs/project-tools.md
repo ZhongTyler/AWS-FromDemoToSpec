@@ -15,6 +15,13 @@ node scripts/prototype-project.mjs init --project <project-path> --name MyGame -
 
 可持续工程允许先初始化文档整理选择，但实现开始前必须明确正式环境。production-slice.md 与 presentation-calibration.md 按需使用，不默认全部生成。
 
+## 当前切片与旧项目采用
+
+初始化仍生成原有五个文件，状态 schema 保持2。[切片工作段](../templates/prototype-slice.md)嵌入底稿或已有等价位置，[六类配方](../design-modules/recipes/README.md)按实际缺口选用，不新增必填状态字段或自动迁移。已有项目沿[兼容采用](../protocols/existing-projects.md)保留匹配的检查器与本地定制；升级工具时协调配置指纹与实际消费，不因缺新工作段重置阶段。
+
+本轮继续使用 check-state 和 check-expansion 核声明、对象与引用，语义判断由 Agent 实际完成。Spec 沉淀与目标接收见[操作协议](../protocols/spec-and-reception.md)，不从检查器 PASS 推导方法实际被使用。
+
+
 ## 状态与证据检查
 
 准备基于一个已验证切片扩展时，在同一状态索引填写 `next_expansion`，再运行 `node scripts/prototype-project.mjs check-expansion --project <目录> --scope <拟扩展范围>`。已有项目可在首次扩展时补这一项。日常状态检查和局部试验沿原命令。
