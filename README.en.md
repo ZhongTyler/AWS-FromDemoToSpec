@@ -1,8 +1,9 @@
 # FromDemoToSpec
 
-<!-- release:2.3.0 -->
+[2.4.0 · Release and recovery](docs/releases/2.4.0.md)
+
+<!-- release:2.4.0 -->
 Six recipes and nine-domain routing support complete slices, representative runs, incremental Specs and selective adoption in ongoing projects.
-[Release and recovery](docs/releases/2.3.0.md)
 
 [简体中文](README.md)
 

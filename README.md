@@ -1,8 +1,9 @@
 # FromDemoToSpec · Agent 游戏原型工作流 v2
 
-<!-- release:2.3.0 -->
+[2.4.0 · 代表性可玩片段与分阶段验收](docs/releases/2.4.0.md)
+
+<!-- release:2.4.0 -->
 六套制作配方与九域路由接入完整切片、代表性全程、Spec增量和已有项目选择性采用。新方法按有限试用验证，用户核心玩法认可仍由用户提供。
-[Release and recovery](docs/releases/2.3.0.md)
 
 
 [English](README.en.md)
