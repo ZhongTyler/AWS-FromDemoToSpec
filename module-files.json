@@ -7,9 +7,9 @@
     "00-command-manual.md": "2b00c0b17a31d2203464e2c65c52275eaa2bf96db2831f0e30f2a8c319d4f81b",
     "04-agent-learning-feedback.md": "c86447bad28f0a7fd3cb06cd553a4c6aa70a0f22d7cdb8ea941f9e69bda96349",
     "AGENTS.md": "935db929e8275efcf849711dc02656aaa5e732f33729de9ead5f78c2d0f4ee8d",
-    "LICENSE": "833d6fe27647cc75fef801dbe3a192ef4230447d878a69bfce70b80f7e9f518a",
-    "README.en.md": "b4fba860b06a21c10a3dcfc2abcb6ceeb0931c1c64be3503ac66db6ed63413c7",
-    "README.md": "601efb49fee5d1d580549064d750159fd8097e8ec3ae07d80a0c5646835654f2",
+    "LICENSE": "29c36e08f52518c71aaf7d258c7223e173f9d3de02eda79bf22b0c0b6678ae36",
+    "README.en.md": "f4883b418a72db7ae1f94712d14290ba5de5cad38d0847be5f5a63ca96b520d1",
+    "README.md": "5540300c28de592e33950c48feb48ce37137db5b44eddea15258336462a9d35c",
     "_release.json": "f29b5a118c64cc3335567f07fb5d49d974c55b47dba7ca485b54c72894a66b86",
     "adapters/game-analysis-decision/README.md": "aa9de02acba7c811f1bf3c0b87a3001a77b0c269c2209fd93b56a0ce28d5c9a0",
     "adapters/game-analysis-decision/contract.json": "d637d3460412ea17cfc77c76b132e93880fe906dacca52fc8b7996e311607397",
@@ -47,7 +47,7 @@
     "experience-kits/calibration/README.md": "eb656fdef3801ab0391e0b9e2ae2764cc5584ba5e104e82c761c6bf7ba522149",
     "experience-kits/schemas/asset-manifest.schema.json": "72751505640b328e5035f3b5414b3e33b578b9b3d8f612f706fb072ef3ff48a4",
     "experience-kits/schemas/presentation-selection.schema.json": "28c30d608934867e7e85a79057a8dd34a4c83b0b2c078d7ea7abd93463dafc84",
-    "module.json": "188b814ab5508f72954cfab7d58386738266afabc0db007fea01ee8659368414",
+    "module.json": "45ca0aeb32e1e781374c305d3156b87e2e23c0b292a91425c992dcfca3c04a0a",
     "paths/maintained-project.md": "673363d35feba2cf750d5d1c393ca38220f7c5fa8988f7eb1a7c69823f709875",
     "paths/single-file.md": "dc53ff4fa7d8eee05d35f2a0a15e8c3ff0f2af07ceac9edcaa5b485a99bcb28b",
     "protocols/existing-projects.md": "a15a0b25c73518a9b7bf3f7820e09ef52c528ad5ad025b0eb805d9592a47a440",
@@ -93,5 +93,5 @@
   },
   "id": "fromdemotospec",
   "schema_version": 1,
-  "version": "2.4.0"
+  "version": "2.4.1"
 }

@@ -1,5 +1,7 @@
 # FromDemoToSpec · Agent 游戏原型工作流 v2
 
+ZhongTyler 的原创内容采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)。第 2 条排除 Anthropic 等指定主体。独立用户为自身目的使用时可自行选择工具。第三方内容保留各自许可，旧版本按随附许可使用。
+
 [2.4.0 · 代表性可玩片段与分阶段验收](docs/releases/2.4.0.md)
 
 <!-- release:2.4.0 -->
